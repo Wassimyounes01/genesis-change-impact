@@ -2,7 +2,7 @@
 
 # Change Impact
 
-See which consumers need another check after an edit.
+After you edit a shared file, see **which tests, documentation and downloads need a second look**. The tool follows the connections you record between files.
 
 **Node.js 20+ · Built-in modules only · MIT · No daemon or model account required**
 
@@ -10,17 +10,17 @@ See which consumers need another check after an edit.
 
 ## Why use it
 
-One source file feeds tests, documentation and downloadable products. Traverse an explicit reverse dependency map before declaring completion.
+### Which other files need another look?
 
-Use it for: **Shared library changes, API documentation and downloadable release maintenance.**
+In the demo, both `docs/api.md` and `test/core.test.cjs` depend on `lib/core.cjs`. Mark that library as changed and both show up in `impacted`. The `via` field shows why each one appeared.
 
-| A common starting point | This system adds | Why that helps |
-| --- | --- | --- |
-| Implicit assumptions and scattered state | An explicit, bounded input contract | You can inspect what was actually considered |
-| A success flag | A structured result with gaps and failure cases | Missing evidence remains visible |
-| A one-time example | Runnable positive and negative fixtures | You can test the behavior before adopting it |
+- **Review an API change** — Find the pages that describe a changed function alongside the tests that check it. Update examples while you still have the change in mind.
+- **Refresh a download** — Record which package depends on a generated file. A change to the original source can then flag the package even when nobody edited it directly.
 
-This is a small library you integrate into your application. It is useful when this particular control is missing; it does not replace your existing agent, CI or business policy. These are design differences, not benchmark claims of superiority.
+> [!TIP]
+> Run `node examples/demo.cjs` and follow each `via` back to the changed file in the [three-file example](examples/demo.cjs).
+
+The map is only as complete as the connections you supply. Investigate an unmapped change before deciding which checks to skip.
 
 ## Quickstart
 
